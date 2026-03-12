@@ -44,9 +44,9 @@ int add_oid_section(rfc3161_context *ct, CONF *conf) {
 // initialize OpenSSL global black magic...
 void init_ssl() {
     SSL_load_error_strings();
-    ERR_load_BIO_strings();
+    //ERR_load_BIO_strings();
     SSL_library_init();
-    ERR_load_TS_strings();
+    //ERR_load_TS_strings();
 }
 
 // free OpenSSL global black magic...
@@ -268,8 +268,8 @@ end:
         serial_hex = BN_bn2hex(serial_bn);
         BN_free(serial_bn);
     } else {
-        serial_hex = calloc(SERIAL_ID_SIZE, sizeof(char));
-        strncpy(serial_hex, " NO ID   ", SERIAL_ID_SIZE + 4);
+        serial_hex = calloc(SERIAL_ID_SIZE + 4, sizeof(char)); 
+        strncpy(serial_hex, " NO ID    ", SERIAL_ID_SIZE + 3);
     }
 #endif
 #ifdef OPENSSL_API_1_0
@@ -356,7 +356,7 @@ end:
     // log the OpenSSL errors if any
     while ((err_code = ERR_get_error())) {
         if (err_code_prev != err_code) {
-            ERR_load_TS_strings();
+            //ERR_load_TS_strings();
             uts_logger(ct, LOG_DEBUG, "OpenSSL exception: '%s'",
                        ERR_error_string(err_code, NULL));
             uts_logger(ct, LOG_ERR, "error '%s' in OpenSSL component '%s'",
